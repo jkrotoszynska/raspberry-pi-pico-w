@@ -1,24 +1,16 @@
 from machine import Pin
 from time import sleep
 
-redLED=Pin(15,Pin.OUT)
-redLED.value(1)
+firstLED=Pin(16,Pin.OUT)
+secondLED=Pin(15,Pin.OUT)
+thirdLED=Pin(17,Pin.OUT)
+fourthLED=Pin(14,Pin.OUT)
 
 while True:
-    for i in range(3):
-        redLED.value(1)
-        sleep(1)
-        redLED.value(0)
-        sleep(1)
-    for i in range(3):
-        redLED.value(1)
-        sleep(3)
-        redLED.value(0)
-        sleep(1)
-    for i in range(3):
-        redLED.value(1)
-        sleep(1)
-        redLED.value(0)
-        sleep(1)
-    sleep(6)
-    
+   firstLED.toggle()
+   secondLED.toggle()
+   thirdLED.toggle()
+   fourthLED.toggle()
+   sleep(.1)
+
+
