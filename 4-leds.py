@@ -1,16 +1,10 @@
 from machine import Pin
 from time import sleep
 
-firstLED=Pin(16,Pin.OUT)
-secondLED=Pin(15,Pin.OUT)
-thirdLED=Pin(17,Pin.OUT)
-fourthLED=Pin(14,Pin.OUT)
+LEDs = [Pin(15, Pin.OUT),Pin(14, Pin.OUT),Pin(13, Pin.OUT),Pin(12, Pin.OUT)]
 
 while True:
-   firstLED.toggle()
-   secondLED.toggle()
-   thirdLED.toggle()
-   fourthLED.toggle()
-   sleep(.1)
-
-
+    for number in range(16): #because we need to display 15
+        for bit in range (4): #because we have 4 switches
+            LEDs[bit].value((number>>bit)&1)
+        sleep(.5)
